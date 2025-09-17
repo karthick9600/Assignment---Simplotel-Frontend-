@@ -1,0 +1,160 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Assignment — Simplotel (Frontend)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="logo">SIMPLOTEL</div>
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#" class="cta">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Power e-commerce for hotels</h1>
+          <p>Simple. Reliable. Built for hoteliers — increase direct bookings and simplify operations.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#">Request Demo</a>
+            <a class="button ghost" href="#">Learn More</a>
+          </div>
+          <ul class="stats">
+            <li><strong>3,000+</strong><span>Hotels</span></li>
+            <li><strong>26</strong><span>Countries</span></li>
+            <li><strong>2013</strong><span>Founded</span></li>
+          </ul>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600&q=80&auto=format&fit=crop"
+               alt="Hotel hero image" />
+        </div>
+      </div>
+    </section>
+
+    <section class="features container">
+      <h2 class="section-title">What we offer</h2>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="icon">???</div>
+          <h3>Direct Booking Engine</h3>
+          <p>Increase direct business with an optimized booking experience.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">??</div>
+          <h3>Hotel CMS</h3>
+          <p>Manage rooms, packages and content easily.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">??</div>
+          <h3>Analytics</h3>
+          <p>Track performance and bookings with clear dashboards.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Simplotel</strong>
+        <p>Shopify for Hotels — Simplifying hospitality since 2013.</p>
+      </div>
+      <div>
+        <p>© <span id="year"></span> Simplotel</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // small script only to set year; 
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+
+
+<!--/*  styles.css */
+/* Plain CSS — responsive, zoom-friendly */
+:root{
+  --brand:#0a66c2; /* change to match design */
+  --brand-2:#f2f6fb;
+  --text:#111827;
+  --muted:#6b7280;
+  --radius:12px;
+  --container-max:1200px;
+  --gap:1.25rem;
+  --pad:1rem;
+  --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html{font-family:var(--font-sans);font-size:16px;line-height:1.4; color:var(--text)}
+body{margin:0;background: #fff;}
+
+/* container */
+.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}
+
+/* header */
+.site-header{background:#fff;border-bottom:1px solid #e6e9ee}
+.header-row{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0}
+.logo{font-weight:700;letter-spacing:1px}
+.nav{display:flex;gap:0.75rem;align-items:center}
+.nav a{color:var(--text);text-decoration:none;padding:0.5rem}
+.nav a.cta{background:var(--brand);color:#fff;border-radius:8px;padding:0.5rem 0.9rem}
+
+/* hero */
+.hero{padding:2.25rem 0}
+.hero-grid{display:grid;grid-template-columns:1fr 540px;gap:2rem;align-items:center}
+.hero-content h1{
+  font-size:clamp(1.6rem, 2.5vw, 2.4rem);
+  margin:0 0 0.5rem;
+}
+.hero-content p{color:var(--muted);margin:0 0 1rem}
+.hero-actions{display:flex;gap:0.75rem;margin-bottom:1rem}
+.button{display:inline-block;text-decoration:none;padding:0.6rem 1rem;border-radius:10px;border:1px solid transparent}
+.button.primary{background:var(--brand);color:#fff}
+.button.ghost{background:transparent;border-color:#dbe6f6;color:var(--brand)}
+.hero-media img{width:100%;height:360px;object-fit:cover;border-radius:14px;display:block}
+
+/* stats */
+.stats{display:flex;gap:1.5rem;list-style:none;padding:0;margin:1rem 0 0}
+.stats li{display:flex;flex-direction:column}
+.stats li strong{font-size:1.1rem}
+
+/* features */
+.features{padding:2rem 0}
+.section-title{font-size:1.25rem;margin:0 0 1rem}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.feature{background:var(--brand-2);padding:1rem;border-radius:12px}
+.feature h3{margin:0 0 0.5rem}
+.icon{font-size:1.5rem;margin-bottom:0.5rem}
+
+/* footer */
+.site-footer{border-top:1px solid #eee;padding:1.25rem 0;margin-top:2rem}
+.footer-grid{display:flex;justify-content:space-between;align-items:center}
+
+/* Responsive breakpoints */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .hero-media img{height:280px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .nav{display:none} /* mobile nav can be implemented if needed */
+  .hero-grid{grid-template-columns:1fr;gap:1rem}
+  .hero-media img{height:200px}
+  .feature-grid{grid-template-columns:1fr}
+  .footer-grid{flex-direction:column;gap:0.5rem;align-items:flex-start}
+}  -->
